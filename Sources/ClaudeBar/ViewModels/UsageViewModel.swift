@@ -6,6 +6,7 @@ final class UsageViewModel: ObservableObject {
     @Published private(set) var now = Date()
     @Published private(set) var isRefreshing = false
     @Published private(set) var lastCheckedAt: Date?
+    let isPreview: Bool
     let settings: SettingsStore
     private let service: ClaudeUsageService
     private let notifier: NotificationManager
@@ -15,6 +16,7 @@ final class UsageViewModel: ObservableObject {
 
     init(provider: any UsageProviding, settings: SettingsStore, notifier: NotificationManager) {
         self.service = ClaudeUsageService(provider: provider); self.settings = settings; self.notifier = notifier
+        self.isPreview = provider is PreviewUsageProvider
         start()
     }
     deinit { refreshTask?.cancel() }

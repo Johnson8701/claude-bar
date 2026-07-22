@@ -1,8 +1,15 @@
 import SwiftUI
 
 struct MenuBarLabel: View {
-    let state: UsageState; let now: Date
-    var body: some View { Group { if case let .available(snapshot) = state { Text(UsageFormat.countdown(to: snapshot.currentSession.resetsAt, now: now)) } else { Image(systemName: "chart.bar") } }.accessibilityLabel("Claude Bar usage status") }
+    let state: UsageState; let now: Date; let isPreview: Bool
+    var body: some View {
+        Group {
+            if isPreview { Text("Demo") }
+            else if case let .available(snapshot) = state { Text(UsageFormat.countdown(to: snapshot.currentSession.resetsAt, now: now)) }
+            else { Image(systemName: "chart.bar") }
+        }
+        .accessibilityLabel(isPreview ? "Claude Bar preview data" : "Claude Bar usage status")
+    }
 }
 
 struct UsageCard: View {

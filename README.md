@@ -2,7 +2,7 @@
 
 A native SwiftUI menu-bar monitor for Claude plan usage. Open `Package.swift` in Xcode (File → Open) and run the **ClaudeBar** scheme. The app is an agent-style accessory application: it has no Dock icon and provides a compact MenuBarExtra plus Settings scene.
 
-To inspect the full interface without a provider, add `--preview` under **Run → Arguments Passed On Launch** in Xcode, or run `swift run ClaudeBar --preview` from Terminal. This uses generated preview data only and never sends a request or stores credentials.
+To inspect the full interface without a provider, add `--preview` under **Run → Arguments Passed On Launch** in Xcode, or run `swift run ClaudeBar --preview` from Terminal. This intentionally displays an orange **Preview data** banner and `Demo` in the menu bar. It uses generated values only, never sends a request or stores credentials, and must not be used to compare against actual Claude usage.
 
 ## Data source research
 

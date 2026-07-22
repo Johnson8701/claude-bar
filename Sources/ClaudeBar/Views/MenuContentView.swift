@@ -6,6 +6,15 @@ struct MenuContentView: View {
     var body: some View {
         VStack(spacing: 16) {
             header
+            if viewModel.isPreview {
+                Label("Preview data — not connected to Claude", systemImage: "eye")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.orange)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(10)
+                    .background(.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .accessibilityLabel("Preview data. This is not your Claude usage.")
+            }
             switch viewModel.state {
             case .loading: ProgressView("Updating usage…").frame(maxWidth: .infinity, minHeight: 180)
             case let .available(snapshot): UsageDashboard(snapshot: snapshot, now: viewModel.now, lastCheckedAt: viewModel.lastCheckedAt)
@@ -20,7 +29,7 @@ struct MenuContentView: View {
                 Button("Quit") { NSApplication.shared.terminate(nil) }.keyboardShortcut("q") }
         }.padding(18).frame(width: 350).background(.thinMaterial)
     }
-    private var header: some View { HStack { Image(systemName: "chart.bar.fill").foregroundStyle(.tint).font(.title2); VStack(alignment: .leading) { Text("Claude Bar").font(.headline); Text("Usage limits").font(.caption).foregroundStyle(.secondary) }; Spacer() } }
+    private var header: some View { HStack { Image(systemName: "chart.bar.fill").foregroundStyle(.tint).font(.title2); VStack(alignment: .leading) { Text("Claude Bar").font(.headline); Text(viewModel.isPreview ? "Preview mode" : "Usage limits").font(.caption).foregroundStyle(.secondary) }; Spacer() } }
     private func unavailable(_ message: String) -> some View { ContentUnavailableView("Usage unavailable", systemImage: "chart.bar.xaxis", description: Text(message + "\n\nClaude Bar is ready when an approved usage provider is available.")) .frame(minHeight: 180) }
 }
 

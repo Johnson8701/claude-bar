@@ -24,7 +24,7 @@ struct ClaudeBarApp: App {
             }
             .preferredColorScheme(theme.colorScheme)
         } label: {
-            MenuBarLabel(state: viewModel.state, now: viewModel.now)
+            MenuBarLabel(state: viewModel.state, now: viewModel.now, isPreview: viewModel.isPreview)
         }
         .menuBarExtraStyle(.window)
     }
