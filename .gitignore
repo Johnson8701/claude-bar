@@ -1,0 +1,12 @@
+# Swift Package Manager build products and user-local configuration
+.build/
+.swiftpm/
+
+# Xcode user data
+*.xcuserstate
+xcuserdata/
+DerivedData/
+.vscode/
+
+# macOS metadata
+.DS_Store
